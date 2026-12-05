@@ -194,7 +194,8 @@ jobs:
               --data-urlencode "maxResults=2500"
               --data-urlencode "showDeleted=false"
               --data-urlencode "timeZone=Europe/Brussels"
-              --data-urlencode "fields=nextPageToken,items(start,end,status,summary)"
+              --data-urlencode "eventLabelVersion=1"
+              --data-urlencode "fields=nextPageToken,items(start,end,status,summary,eventLabelId)"
             )
             if [ -n "$PAGE_TOKEN" ]; then
               ARGS+=(--data-urlencode "pageToken=${PAGE_TOKEN}")
@@ -213,18 +214,58 @@ jobs:
             [ -z "$PAGE_TOKEN" ] && break
           done
 
-          # Resultaat: { "2026-11-29": "Geen Chiro", "2027-07-15": "Kamp Keti / Kamp Tito & Rakwi", ... }
-          # Meerdaagse activiteiten (bv. kamp) staan op elke dag; meerdere op één dag worden met " / " samengevoegd.
-          jq -s --arg cutoff "$CUTOFF" '
+          # Labels (= categorieën) van de planning-agenda ophalen.
+          # Lukt dit niet, dan gaan we verder en wordt de categorie uit de titel afgeleid.
+          LABELS="[]"
+          if curl --silent --show-error --fail-with-body --get "$CAL_URL" \
+              "${AUTH[@]}" \
+              --data-urlencode "eventLabelVersion=1" \
+              --data-urlencode "fields=labelProperties" \
+              --output labels.tmp.json; then
+            LABELS="$(jq -c '.labelProperties.eventLabels // []' labels.tmp.json)"
+          else
+            echo "::warning::Labels ophalen mislukt, categorie wordt uit de titel afgeleid. Antwoord van Google:"
+            cat labels.tmp.json || true
+          fi
+          rm -f labels.tmp.json
+
+          # Resultaat:
+          # {
+          #   "2026-11-29": [ { "titel": "Geen Chiro", "categorie": "geen-chiro" } ],
+          #   "2027-07-15": [ { "titel": "Kamp Keti", "categorie": "kamp" }, { "titel": "Kamp Tito & Rakwi", "categorie": "kamp" } ]
+          # }
+          # Categorieën: chiro | geen-chiro | weekend | kamp | evenement
+          # Meerdaagse activiteiten (bv. kamp) staan op elke dag; meerdere op één dag staan samen in de lijst.
+          jq -s --argjson labels "$LABELS" --arg cutoff "$CUTOFF" '
             def nextday: ((. + "T00:00:00Z") | fromdateiso8601 + 86400 | strftime("%Y-%m-%d"));
             def days($s; $e):
               (($s + "T00:00:00Z") | fromdateiso8601) as $a
               | (($e + "T00:00:00Z") | fromdateiso8601) as $b
               | [range($a; $b; 86400)] | map(strftime("%Y-%m-%d"));
 
+            # Labelnaam uit Google -> categorie (hoofdletters/spaties/streepjes maken niet uit)
+            def cat_label:
+              (ascii_downcase | gsub("[\\s_-]+"; " ") | gsub("^ | $"; "")) as $n
+              | if $n == "chiro" then "chiro"
+                elif $n == "geen chiro" then "geen-chiro"
+                elif $n == "weekend" or $n == "weekends" then "weekend"
+                elif $n == "kamp" then "kamp"
+                elif $n == "evenement" or $n == "evenementen" then "evenement"
+                else null end;
+
+            # Geen (bekend) label? Dan op basis van de titel
+            def cat_titel:
+              ascii_downcase
+              | if startswith("geen chiro") then "geen-chiro"
+                elif startswith("kamp") then "kamp"
+                elif test("weekend") then "weekend"
+                elif startswith("chiro") then "chiro"
+                else "evenement" end;
+
             [
               .[]
               | select(.status != "cancelled")
+              | . as $ev
               | (.start.date // .start.dateTime[0:10]) as $s
               | (
                   if .end.date then .end.date
@@ -233,13 +274,20 @@ jobs:
                   end
                 ) as $e0
               | (if $e0 <= $s then ($s | nextday) else $e0 end) as $e
-              | (.summary // "") as $title
+              | ((.summary // "") | gsub("^\\s+|\\s+$"; "")) as $titel
+              | ([ $labels[] | select(.id == $ev.eventLabelId) | .name ] | first) as $label
+              | (($label // "" | cat_label) // ($titel | cat_titel)) as $cat
               | days($s; $e)[] as $d
               | select($d >= $cutoff)
-              | { date: $d, title: $title }
+              | { date: $d, titel: $titel, categorie: $cat }
             ]
             | group_by(.date)
-            | map({ key: .[0].date, value: (reduce (.[].title) as $t ([]; if any(.[]; . == $t) then . else . + [$t] end) | join(" / ")) })
+            | map({
+                key: .[0].date,
+                value: (reduce .[] as $x ([];
+                  if any(.[]; .titel == $x.titel and .categorie == $x.categorie) then .
+                  else . + [{ titel: $x.titel, categorie: $x.categorie }] end))
+              })
             | from_entries
           ' items.ndjson > planning.json
 
