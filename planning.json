@@ -1,28 +1,234 @@
 {
-  "2026-11-29": "Geen Chiro - Laatste Van De Maand",
-  "2026-12-06": "Chiro - Sint - Vanaf Tito: avondactiviteit",
-  "2026-12-13": "Chiro - Vanaf Tito: avondactiviteit",
-  "2026-12-20": "Chiro",
-  "2026-12-27": "Geen Chiro",
-  "2027-01-03": "Geen Chiro",
-  "2027-01-10": "Chiro",
-  "2027-01-17": "Chiro",
-  "2027-01-24": "Chiro",
-  "2027-01-31": "Geen Chiro - Laatste Van De Maand",
-  "2027-02-06": "Groepsfeest",
-  "2027-03-19": "OgelijnenWeekend",
-  "2027-03-20": "OgelijnenWeekend",
-  "2027-03-21": "OgelijnenWeekend",
-  "2027-07-14": "Kamp Keti",
-  "2027-07-15": "Kamp Keti / Kamp Tito & Rakwi",
-  "2027-07-16": "Kamp Keti / Kamp Tito & Rakwi",
-  "2027-07-17": "Kamp Keti / Kamp Tito & Rakwi",
-  "2027-07-18": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-19": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-20": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-21": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-22": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-23": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-24": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten",
-  "2027-07-25": "Kamp Keti / Kamp Tito & Rakwi / Kamp Kiekeboes, Ogelijnen & Guiten"
+  "2026-11-29": [
+    {
+      "titel": "Geen Chiro - Laatste Van De Maand",
+      "categorie": "geen-chiro"
+    }
+  ],
+  "2026-12-06": [
+    {
+      "titel": "Chiro - Sint - Vanaf Tito: avondactiviteit",
+      "categorie": "chiro"
+    }
+  ],
+  "2026-12-13": [
+    {
+      "titel": "Chiro - Vanaf Tito: avondactiviteit",
+      "categorie": "chiro"
+    }
+  ],
+  "2026-12-20": [
+    {
+      "titel": "Chiro",
+      "categorie": "chiro"
+    }
+  ],
+  "2026-12-27": [
+    {
+      "titel": "Geen Chiro",
+      "categorie": "geen-chiro"
+    }
+  ],
+  "2027-01-03": [
+    {
+      "titel": "Geen Chiro",
+      "categorie": "geen-chiro"
+    }
+  ],
+  "2027-01-10": [
+    {
+      "titel": "Chiro",
+      "categorie": "chiro"
+    }
+  ],
+  "2027-01-17": [
+    {
+      "titel": "Chiro",
+      "categorie": "chiro"
+    }
+  ],
+  "2027-01-24": [
+    {
+      "titel": "Chiro",
+      "categorie": "chiro"
+    }
+  ],
+  "2027-01-31": [
+    {
+      "titel": "Geen Chiro - Laatste Van De Maand",
+      "categorie": "geen-chiro"
+    }
+  ],
+  "2027-02-06": [
+    {
+      "titel": "Groepsfeest",
+      "categorie": "evenement"
+    }
+  ],
+  "2027-03-19": [
+    {
+      "titel": "Ogelijnen Weekend",
+      "categorie": "weekend"
+    }
+  ],
+  "2027-03-20": [
+    {
+      "titel": "Ogelijnen Weekend",
+      "categorie": "weekend"
+    }
+  ],
+  "2027-03-21": [
+    {
+      "titel": "Ogelijnen Weekend",
+      "categorie": "weekend"
+    }
+  ],
+  "2027-07-14": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-15": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-16": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-17": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-18": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-19": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-20": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-21": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-22": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-23": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-24": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ],
+  "2027-07-25": [
+    {
+      "titel": "Kamp Keti",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Tito & Rakwi",
+      "categorie": "kamp"
+    },
+    {
+      "titel": "Kamp Kiekeboes, Ogelijnen & Guiten",
+      "categorie": "kamp"
+    }
+  ]
 }
